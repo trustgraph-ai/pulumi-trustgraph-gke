@@ -18,7 +18,8 @@ The full stack includes:
 Keys and other configuration for the AI components are configured into
 TrustGraph using secrets.
 
-The Pulumi configuration configures a VertexAI Gemini flash 1.5 LLM.
+Keys and other configuration for the AI components are configured into
+TrustGraph using secrets.
 
 ## How it works
 
@@ -32,7 +33,7 @@ Roadmap to deploy is:
 - Install Pulumi
 - Setup Pulumi
 - Configure your environment with GCP credentials using `gcloud auth login`
-- Modify the local configuration to do what you want
+- Generate the deployment configuration
 - Deploy
 - Use the system
 
@@ -81,13 +82,28 @@ and it will use the configuration in `Pulumi.gcp.yaml`.
 You use `gcloud auth login` and `gcloud auth application-default login`
 to set up credentials to GCP.
 
-## Modify the local configuration to do what you want
+## Generate the deployment configuration
 
-You can edit:
-- settings in `Pulumi.STACKNAME.yaml` e.g. Pulumi.gcp.yaml
-- change `resources.yaml` with whatever you want to deploy.
-  The resources.yaml file was created using the TrustGraph config portal,
-  so you can re-generate your own.
+Generate `resources.yaml` using the TrustGraph cloud config tool:
+
+```
+npx @trustgraph/cloud-config --platform gke
+```
+
+This fetches the latest stable TrustGraph configuration for GKE from the
+TrustGraph configuration API. To use a specific version:
+
+```
+npx @trustgraph/cloud-config --platform gke --version 2.11
+```
+
+Or to use the latest (possibly unstable) version:
+
+```
+npx @trustgraph/cloud-config --platform gke --latest
+```
+
+## Configure Pulumi settings
 
 The `Pulumi.STACKNAME.yaml` configuration file contains settings for:
 
@@ -180,7 +196,6 @@ Just say yes.
 ## How the config was built
 
 ```
-./update-config gcp-k8s 2.5.16
+npx @trustgraph/cloud-config --platform gke
 ```
-
 
